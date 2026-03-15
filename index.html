@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse | Real-Time Developer Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: 'var(--color-primary)',
+                            secondary: 'var(--color-secondary)',
+                            accent: 'var(--color-accent)',
+                            surface: 'var(--color-surface)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --color-primary: #3b82f6;      /* Bright Blue */
+            --color-secondary: #10b981;    /* Emerald */
+            --color-accent: #6366f1;       /* Indigo */
+            --color-surface: #f8fafc;      /* Light Slate */
+        }
+
+        .theme-dark {
+            --color-primary: #60a5fa;
+            --color-secondary: #34d399;
+            --color-accent: #818cf8;
+            --color-surface: #0f172a;
+        }
+
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .gradient-brand { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%); }
+        .text-gradient { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Subtle animation for the hero */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased font-sans">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 gradient-brand rounded-xl flex items-center justify-center shadow-lg shadow-brand-primary/20">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <span class="text-2xl font-extrabold tracking-tight text-slate-900">DevPulse</span>
+                </div>
+                <div class="hidden md:flex items-center gap-10">
+                    <a href="#features" class="text-sm font-semibold text-slate-600 hover:text-brand-primary transition-colors">Features</a>
+                    <a href="#pricing" class="text-sm font-semibold text-slate-600 hover:text-brand-primary transition-colors">Pricing</a>
+                    <a href="#" class="px-6 py-3 bg-slate-900 text-white text-sm font-bold rounded-xl hover:bg-slate-800 transition-all shadow-md">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-24 overflow-hidden">
+        <!-- Abstract Background Orbs -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] -z-10 opacity-30">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-primary rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-secondary rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-bold uppercase tracking-widest mb-8">
+                <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span></span>
+                Now in Private Beta
+            </div>
+            <h1 class="text-6xl lg:text-8xl font-black tracking-tight text-slate-900 mb-8 leading-[1.1]">
+                Monitor Your Code in <br>
+                <span class="text-gradient">Real-Time</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-xl text-slate-500 mb-12 leading-relaxed">
+                The modern observability platform for developers. Track throughput, velocity, and health across your entire stack with a single connection.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <button class="px-10 py-5 gradient-brand text-white font-extrabold rounded-2xl hover:scale-105 transition-all shadow-2xl shadow-brand-primary/40">
+                    Start Monitoring Now
+                </button>
+                <button class="px-10 py-5 bg-white text-slate-900 font-extrabold border-2 border-slate-100 rounded-2xl hover:bg-slate-50 transition-all">
+                    View Interactive Demo
+                </button>
+            </div>
+
+            <!-- Dashboard Preview -->
+            <div class="mt-24 relative max-w-5xl mx-auto animate-float">
+                <div class="bg-slate-900 rounded-[2.5rem] p-3 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] border border-slate-800">
+                    <div class="aspect-video bg-slate-950 rounded-[2rem] overflow-hidden flex items-center justify-center border border-slate-800 relative">
+                        <div class="absolute inset-0 bg-grid-white/[0.02] bg-[size:40px_40px]"></div>
+                        <div class="flex flex-col items-center gap-6 relative z-10">
+                            <div class="w-32 h-32 rounded-full bg-brand-primary/20 flex items-center justify-center">
+                                <svg class="w-16 h-16 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            </div>
+                            <span class="text-slate-400 font-mono tracking-widest text-sm uppercase">Waiting for primary data link...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-32 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl mb-20">
+                <h2 class="text-brand-primary font-bold uppercase tracking-widest text-sm mb-4">Powerful Features</h2>
+                <p class="text-5xl font-black text-slate-900">Engineered for teams that ship daily.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Feature 1 -->
+                <div class="bg-white p-10 rounded-[2rem] border border-slate-100 hover:shadow-2xl transition-all group">
+                    <div class="w-16 h-16 bg-brand-primary/10 text-brand-primary rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4">Live Throughput</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">See every commit and PR across your organization as it happens. Peak velocity visualization included.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-10 rounded-[2rem] border border-slate-100 hover:shadow-2xl transition-all group">
+                    <div class="w-16 h-16 bg-brand-secondary/10 text-brand-secondary rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4">Health SCring</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">Identify technical debt hotspots and high-risk code areas using our proprietary AI scoring engine.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-10 rounded-[2rem] border border-slate-100 hover:shadow-2xl transition-all group">
+                    <div class="w-16 h-16 bg-brand-accent/10 text-brand-accent rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-extrabold mb-4">Deep Integrations</h3>
+                    <p class="text-slate-500 leading-relaxed text-lg">One-click setup for GitHub, Slack, and Jira. We aggregate data so you can focus on building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-32 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-black text-slate-900 mb-6">Transparent Pricing</h2>
+                <p class="text-xl text-slate-500">Scale your developer insights as your team grows.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Tier 1 -->
+                <div class="p-12 rounded-[2.5rem] border border-slate-100 bg-slate-50 hover:bg-white transition-all">
+                    <h3 class="text-xl font-bold mb-4">Starter</h3>
+                    <div class="flex items-baseline gap-2 mb-8">
+                        <span class="text-6xl font-black text-slate-900">$0</span>
+                        <span class="text-slate-400 font-semibold">/mo</span>
+                    </div>
+                    <ul class="space-y-5 mb-12">
+                        <li class="flex items-center gap-4 text-slate-600 font-medium">
+                            <span class="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center"><svg class="w-4 h-4 text-brand-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg></span>
+                            Up to 3 Repositories
+                        </li>
+                        <li class="flex items-center gap-4 text-slate-600 font-medium">
+                            <span class="w-6 h-6 rounded-full bg-brand-primary/10 flex items-center justify-center"><svg class="w-4 h-4 text-brand-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg></span>
+                            7-day Event History
+                        </li>
+                    </ul>
+                    <button class="w-full py-5 bg-white border-2 border-slate-200 text-slate-900 font-extrabold rounded-2xl hover:border-brand-primary transition-colors">Start for Free</button>
+                </div>
+
+                <!-- Tier 2 -->
+                <div class="p-12 rounded-[2.5rem] bg-slate-900 text-white relative shadow-2xl shadow-blue-900/40 overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 gradient-brand blur-[80px] opacity-20 transition-opacity"></div>
+                    <div class="absolute top-6 right-8 px-4 py-1.5 gradient-brand rounded-full text-[10px] font-black uppercase tracking-widest leading-none">Popular</div>
+                    
+                    <h3 class="text-xl font-bold mb-4">Professional</h3>
+                    <div class="flex items-baseline gap-2 mb-8">
+                        <span class="text-6xl font-black">$49</span>
+                        <span class="text-slate-400 font-semibold">/mo</span>
+                    </div>
+                    <ul class="space-y-5 mb-12">
+                        <li class="flex items-center gap-4 text-slate-300 font-medium">
+                            <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center"><svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg></span>
+                            Unlimited Repositories
+                        </li>
+                        <li class="flex items-center gap-4 text-slate-300 font-medium">
+                            <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center"><svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg></span>
+                            Full Historical Timeline
+                        </li>
+                        <li class="flex items-center gap-4 text-slate-300 font-medium">
+                            <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center"><svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg></span>
+                            Predictive Burn-down
+                        </li>
+                    </ul>
+                    <button class="w-full py-5 gradient-brand text-white font-extrabold rounded-2xl hover:scale-[1.02] transition-all shadow-xl shadow-brand-primary/20">Go Pro Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-100 py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start gap-12 mb-16">
+                <div class="max-w-xs">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 gradient-brand rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">DevPulse</span>
+                    </div>
+                    <p class="text-slate-500 leading-relaxed">Better data for better engineering culture. Ship smarter, not harder.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-16 lg:gap-24">
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-6">Platform</h4>
+                        <ul class="space-y-4 text-slate-500 text-sm font-medium">
+                            <li><a href="#" class="hover:text-brand-primary">Features</a></li>
+                            <li><a href="#" class="hover:text-brand-primary">Integrations</a></li>
+                            <li><a href="#" class="hover:text-brand-primary">API Docs</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-6">Company</h4>
+                        <ul class="space-y-4 text-slate-500 text-sm font-medium">
+                            <li><a href="#" class="hover:text-brand-primary">About</a></li>
+                            <li><a href="#" class="hover:text-brand-primary">Changelog</a></li>
+                            <li><a href="#" class="hover:text-brand-primary">Privacy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-50 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-sm text-slate-400 font-medium">© 2024 DevPulse Platform. Built for developers.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-400 hover:text-brand-primary transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+                    <a href="#" class="text-slate-400 hover:text-brand-primary transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
